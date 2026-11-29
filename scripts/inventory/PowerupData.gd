@@ -2,6 +2,7 @@ class_name PowerupData
 extends Resource
 
 @export var name: String
+@export var icon: Texture2D
 @export var components: Array[ItemData]
 
 func has_components(items: Array[ItemData]) -> bool:

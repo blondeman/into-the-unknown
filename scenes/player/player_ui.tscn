@@ -173,6 +173,7 @@ text = "DESTROY"
 horizontal_alignment = 1
 
 [node name="endless" type="MarginContainer" parent="." unique_id=1228119678]
+visible = false
 custom_minimum_size = Vector2(400, 300)
 custom_maximum_size = Vector2(400, 300)
 layout_mode = 1
@@ -242,6 +243,7 @@ player_color = Color(1, 0, 0, 1)
 player_pixel_size = 2.0
 
 [node name="inventory" type="MarginContainer" parent="." unique_id=2087924728]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

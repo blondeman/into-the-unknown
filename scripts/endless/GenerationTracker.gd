@@ -13,20 +13,16 @@ extends Node3D
 
 
 func _ready() -> void:
-	find_safe_mesh(target)
-	if target is PlayerController:
-		target = (target as PlayerController).head
+	target.set_physics_process(false)
+	generator.maze_generated.connect(_on_maze_generated)
 
 
-func find_safe_mesh(body: Node3D) -> void:
-	body.set_physics_process(false) # so it doesn't fall while there's nothing to stand on
- 
-	await get_tree().process_frame # let the generator finish building its rooms
-	var room: Room = generator.rooms[0]
-	room.load_mesh()
+func _on_maze_generated(rooms: Array[Room]):
 	await get_tree().physics_frame
-	await get_tree().physics_frame
- 
+	find_safe_mesh(target, rooms[0])
+
+
+func find_safe_mesh(body: Node3D, room: Room) -> void:
 	var space_state := get_world_3d().direct_space_state
 	var reach: float = room.size.y
 	for point in _get_spawn_points(room):
@@ -40,9 +36,10 @@ func find_safe_mesh(body: Node3D) -> void:
 			if body is PlayerController:
 				for segment in body.segments:
 					segment.global_position = result.position + Vector3.UP * 2.0
+				target = (target as PlayerController).head
 			body.set_physics_process(true)
 			return
- 
+	
 	push_warning("GenerationTracker: no collision found in the first room to spawn on")
 	body.set_physics_process(true)
 
@@ -63,23 +60,3 @@ func _get_spawn_points(room: Room) -> Array[Vector3]:
 	points.sort_custom(func(a: Vector3, b: Vector3) -> bool:
 		return a.distance_squared_to(room.global_position) < b.distance_squared_to(room.global_position))
 	return points
-
-
-func _process(_delta: float) -> void:
-	if not target or not generator:
-		return
-
-	var target_pos: Vector3 = target.global_position
-	var unload_dist: float = maxf(unload_radius, load_radius)
-
-	if load_radius <= 0:
-		for room in generator.rooms:
-			room.load_mesh()
-		return
-
-	for room in generator.rooms:
-		var dist: float = room.distance_to(target_pos)
-		if dist <= load_radius:
-			room.load_mesh()
-		elif dist > unload_dist:
-			room.unload_mesh()

@@ -1,19 +1,9 @@
 [gd_scene format=3 uid="uid://bc0s1645rls46"]
 
 [ext_resource type="Script" uid="uid://bnekwpsf0w7xx" path="res://scripts/endless/Room.gd" id="1_78ah4"]
-[ext_resource type="Material" uid="uid://youjgt8kd7q2" path="res://textures/sand.tres" id="2_1x6ku"]
-[ext_resource type="Script" uid="uid://dafxd7okhcqiq" path="res://scripts/endless/RoomMesh.gd" id="2_bllhc"]
-[ext_resource type="PackedScene" uid="uid://lei6v2tjk1yh" path="res://scenes/environment/endless/wall.tscn" id="4_bllhc"]
 [ext_resource type="PackedScene" uid="uid://bykmvbovspso1" path="res://scenes/environment/firepit.tscn" id="5_31kp2"]
 
-[node name="room" type="Node3D" unique_id=299536210 node_paths=PackedStringArray("room_mesh")]
+[node name="room" type="Node3D" unique_id=299536210]
 script = ExtResource("1_78ah4")
 max_room_height = 4
 exit_scene = ExtResource("5_31kp2")
-room_mesh = NodePath("mesh")
-
-[node name="mesh" type="Node3D" parent="." unique_id=1177396423]
-script = ExtResource("2_bllhc")
-floor_material = ExtResource("2_1x6ku")
-wall = ExtResource("4_bllhc")
-wall_rotation_offset = 90.0

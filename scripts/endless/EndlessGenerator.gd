@@ -4,12 +4,14 @@ extends Node3D
 @export_group("Settings")
 @export var global_scale: float = 1.0
 @export var max_depth: int = 10
+@export var max_push_distance: float = 40.0
 
 @export var seed: String
 var rng: RandomNumberGenerator
 
 @export var room_scene: PackedScene
 var rooms: Array[Room]
+@export var world_mesh: WorldMesh
 
 @export_group("Enemies")
 @export var enemies: Array[PackedScene]
@@ -33,8 +35,11 @@ func _ready():
 	generate_enemies()
 	generate_structures()
 	
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	
 	GameManager.on_rebake.emit()
+	maze_generated.emit(rooms)
 
 
 func random_seed():
@@ -83,12 +88,11 @@ func generate_maze():
 		queue.append_array(branch_room(queue.pop_front()))
 	
 	rooms.get(len(rooms) - 1).generate_hole()
-	maze_generated.emit(rooms)
 
 
 func generate_room(entrance: Doorway = null, depth: int = 0, previous_room: Room = null) -> Room:
 	var room_settings: RoomSettings = RoomSettings.new().load_setting(GameManager.endless_score)
-	
+
 	var new_room: Room = room_scene.instantiate()
 	new_room.set_rng(rng)
 	new_room.set_scale_factor(global_scale)
@@ -96,17 +100,12 @@ func generate_room(entrance: Doorway = null, depth: int = 0, previous_room: Room
 	add_child(new_room)
 	new_room.generate(entrance, depth, previous_room, room_settings)
 
-	for room in rooms:
-		var pct: float = new_room.get_overlap_percent(room)
-		if pct > 0.0:
-			if pct < 0.10:
-				if not new_room.shrink_to_fit(room, entrance.direction):
-					new_room.queue_free()
-					return null
-			else:
-				new_room.queue_free()
-				return null
+	if not new_room.resolve_overlaps(rooms, max_push_distance * global_scale):
+		new_room.queue_free()
+		return null
+
 	rooms.append(new_room)
+	world_mesh.add_room(new_room)
 	return new_room
 
 

@@ -121,16 +121,24 @@ func _on_inventory_on_inventory_changed(inventory: Inventory) -> void:
 	
 	var inventory_items = inventory.get_item_counts()
 	for item in inventory_items.keys():
+		var item_data = item as ItemData
+		
 		var item_texture: TextureRect = item_ui.instantiate()
-		item_texture.texture = load("res://icon.svg")
+		item_texture.texture = item_data.icon
+		
 		var item_label = item_texture.get_child(0) as Label
 		item_label.text = str(inventory_items[item]) + "x"
+		
 		item_box.add_child(item_texture)
 	
 	var inventory_powerups = inventory.get_powerup_counts()
 	for powerup in inventory_powerups.keys():
+		var powerup_data = powerup as PowerupData
+		
 		var powerup_texture: TextureRect = item_ui.instantiate()
-		powerup_texture.texture = load("res://icon.svg")
+		powerup_texture.texture = powerup_data.icon
+		
 		var powerup_label = powerup_texture.get_child(0) as Label
 		powerup_label.text = str(inventory_powerups[powerup]) + "x"
+		
 		powerup_box.add_child(powerup_texture)

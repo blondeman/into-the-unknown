@@ -4,7 +4,6 @@ extends Node3D
 @export var theme: RoomSettings.RoomTheme = RoomSettings.RoomTheme.Desert
 var exit_padding: int = 1
 @export var min_room_size: int = 5
-var shrink_epsilon: float = 0.05
 @export var max_room_size: int = 20
 @export var max_room_height: int = 10
 @export var chamber_placement_attempts: int = 10
@@ -20,12 +19,13 @@ var previous_room: Node3D
 var max_depth: int = 10
 var mesh_loaded: bool = false
 
+var origin_global: Vector3
+var has_origin: bool = false
+var offset: Vector3 = Vector3.ZERO
+
 @export var exit_scene: PackedScene
 @export var debug_room_bound: bool = false
 var _debug_bound_mesh: MeshInstance3D
-
-# --- Room_Maze Exports & Properties ---
-@export var room_mesh: Node3D
 
 @export_group("Chambers")
 @export var min_chamber_count: int = 2
@@ -48,10 +48,6 @@ var floor_level: int
 var chambers: Array[Chamber] = []
 var paths: Array[Array] = []
 var path_tiles: Array[Dictionary] = []
-
-
-func _ready() -> void:
-	_clear_mesh()
 
 
 func set_scale_factor(_scale: float) -> void:
@@ -110,12 +106,16 @@ func _apply_settings(settings: RoomSettings) -> void:
 
 func place_at_entrance(_entrance: Doorway, _size: Vector3) -> void:
 	size = _size
+	offset = Vector3.ZERO
 	if _entrance:
 		global_position = _entrance.position + ((_entrance.direction as Vector3) * size / 2.0)
 		entrance = Doorway.new(_entrance.position - global_position, _entrance.direction)
+		origin_global = _entrance.position
+		has_origin = true
 	else:
 		global_position = Vector3.ZERO
 		entrance = null
+		has_origin = false
 	_update_debug_bound()
 
 
@@ -156,32 +156,6 @@ func remove_exit(exit: Doorway) -> void:
 		push_warning("Room_Maze: remove_exit called with an exit not in this room's exits list")
 		return
 	exits.remove_at(idx)
-
-
-# --- Mesh Management ---
-
-func load_mesh() -> void:
-	if mesh_loaded:
-		return
-	_build_mesh()
-	mesh_loaded = true
-
-
-func unload_mesh() -> void:
-	if not mesh_loaded:
-		return
-	_clear_mesh()
-	mesh_loaded = false
-
-
-func _build_mesh() -> void:
-	if room_mesh and room_mesh.has_method("load_mesh"):
-		room_mesh.load_mesh(self)
-
-
-func _clear_mesh() -> void:
-	if room_mesh and room_mesh.has_method("unload_mesh"):
-		room_mesh.unload_mesh()
 
 
 # --- Doorway Helpers ---
@@ -235,85 +209,109 @@ func test_overlap(rooms: Array) -> bool:
 	return false
 
 
-func get_overlap_volume(other) -> float:
-	var a: AABB = AABB(global_position - size / 2.0, size)
-	var b: AABB = AABB(other.global_position - other.size / 2.0, other.size)
-	if not a.intersects(b):
-		return 0.0
-	var overlap: AABB = a.intersection(b)
-	return overlap.size.x * overlap.size.y * overlap.size.z
+# --- Overlap Resolution (push instead of shrink) ---
 
 
-func get_overlap_percent(other) -> float:
-	var vol: float = size.x * size.y * size.z
-	if vol <= 0.0:
-		return 0.0
-	return get_overlap_volume(other) / vol
+func _aabb() -> AABB:
+	return AABB(global_position - size / 2.0, size)
 
 
-func shrink_to_fit(other, entrance_direction: Vector3i) -> bool:
-	var old_exits: Array[Doorway] = exits.duplicate()
-	exits.clear()
+func _find_overlap(others: Array):
+	var a: AABB = _aabb()
+	for other in others:
+		if other != self and a.intersects(other._aabb()):
+			return other
+	return null
 
-	var a: AABB = AABB(global_position - size / 2.0, size)
-	var b: AABB = AABB(other.global_position - other.size / 2.0, other.size)
-	if not a.intersects(b):
-		_generate_layout()
-		return true
 
-	var dir: Vector3 = Vector3(entrance_direction)
-	var axis: int = 0 if dir.x != 0 else 2
-	var sign_val: float = dir.x if axis == 0 else dir.z
+## Slides this room until it no longer overlaps anything in `others`.
+## Returns false if it would have to move further than `max_push` (caller should discard it).
+func resolve_overlaps(others: Array, max_push: float, max_iterations: int = 32) -> bool:
+	for _i in max_iterations:
+		var blocker = _find_overlap(others)
+		if blocker == null:
+			_finalize_push()
+			return true
 
-	var a_min: float = a.position[axis]
-	var a_max: float = a.position[axis] + a.size[axis]
-	var b_min: float = b.position[axis]
-	var b_max: float = b.position[axis] + b.size[axis]
-
-	var new_extent: float
-	if sign_val > 0:
-		if a_max > b_min and a_min <= b_min:
-			new_extent = b_min - a_min - shrink_epsilon
-		else:
-			exits = old_exits
-			return false
-	else:
-		if a_min < b_max and a_max >= b_max:
-			new_extent = a_max - b_max - shrink_epsilon
-		else:
-			exits = old_exits
+		var shift: Vector3 = _separation_shift(blocker)
+		if shift == Vector3.ZERO:
 			return false
 
-	if new_extent < min_room_size * scale_factor:
-		exits = old_exits
-		return false
-
-	var new_size: Vector3 = size
-	new_size[axis] = new_extent
-
-	for exit_item in old_exits:
-		if axis == 0 and abs(exit_item.position.x) > new_extent / 2.0 - exit_padding * scale_factor:
-			exits = old_exits
+		global_position += shift
+		offset += shift
+		if offset.length() > max_push:
 			return false
-		if axis == 2 and abs(exit_item.position.z) > new_extent / 2.0 - exit_padding * scale_factor:
-			exits = old_exits
-			return false
+	return false
 
-	var old_center: Vector3 = global_position
-	var shrink_amount: float = size[axis] - new_extent
-	size = new_size
-	global_position = old_center - (dir.normalized() * shrink_amount / 2.0)
+
+func _separation_shift(blocker) -> Vector3:
+	var a: AABB = _aabb()
+	var b: AABB = blocker._aabb()
+
+	var forward := Vector3.ZERO
+	var candidates: Array[Vector3] = []
 	if entrance:
-		entrance = Doorway.new(entrance.position + (old_center - global_position), entrance.direction)
+		forward = Vector3(entrance.direction)
+		# forward + both sideways directions; never backwards into the previous room
+		candidates = [forward, Vector3(forward.z, 0, forward.x), Vector3(-forward.z, 0, -forward.x)]
+	else:
+		candidates = [Vector3.RIGHT, Vector3.LEFT, Vector3.BACK, Vector3.FORWARD]
+
+	var best := Vector3.ZERO
+	var best_cost: float = INF
+	for c in candidates:
+		var axis: int = 0 if c.x != 0.0 else 2
+		var sgn: float = c.x if axis == 0 else c.z
+
+		var dist: float
+		if sgn > 0.0:
+			dist = (b.position[axis] + b.size[axis]) - a.position[axis]
+		else:
+			dist = (a.position[axis] + a.size[axis]) - b.position[axis]
+
+		# Whole cells so the corridor stays grid aligned
+		dist = ceilf(dist / scale_factor - 0.001) * scale_factor
+		if dist <= 0.0:
+			continue
+
+		var shift: Vector3 = c * dist
+
+		# Sideways pushes still need at least one cell of forward gap for the corridor
+		if entrance and c != forward:
+			var gap_needed: float = scale_factor - offset.dot(forward)
+			if gap_needed > 0.0:
+				shift += forward * gap_needed
+
+		var cost: float = shift.length()
+		if cost < best_cost:
+			best_cost = cost
+			best = shift
+	return best
+
+
+## Re-seat the entrance on the wall and rebuild the layout for the new position.
+func _finalize_push() -> void:
+	if offset == Vector3.ZERO or not entrance or not has_origin:
+		return
+
+	var d := Vector3(entrance.direction)
+	var origin_local: Vector3 = origin_global - global_position
+	var half: Vector3 = size / 2.0
+	var pad: float = exit_padding * scale_factor
+	var wall_pt: Vector3 = origin_local  # keeps the original y (floor height)
+
+	if d.x != 0.0:
+		var max_lat: float = floorf((half.z - pad) / scale_factor) * scale_factor
+		wall_pt.x = -d.x * half.x
+		wall_pt.z = clampf(origin_local.z, -max_lat, max_lat)
+	else:
+		var max_lat: float = floorf((half.x - pad) / scale_factor) * scale_factor
+		wall_pt.z = -d.z * half.z
+		wall_pt.x = clampf(origin_local.x, -max_lat, max_lat)
+
+	entrance = Doorway.new(wall_pt, entrance.direction)
 	_update_debug_bound()
-
-	var a2: AABB = AABB(global_position - size / 2.0, size)
-	if a2.intersects(b):
-		exits = old_exits
-		return false
-
 	_generate_layout()
-	return true
 
 
 func generate_hole() -> void:
@@ -390,6 +388,7 @@ func _generate_layout() -> void:
 
 	_generate_chambers()
 	_connect_chambers()
+	_connect_to_origin()
 	_generate_exits()
 	_build_tiles()
 
@@ -521,15 +520,8 @@ func _odd_floor(v: float) -> int:
 
 
 func _get_start_cell() -> Vector3i:
-	var cell := Vector3i(floori(grid_size.x / 2.0), floor_level, floori(grid_size.z / 2.0))
-	if entrance.direction.x > 0:
-		cell.x = 0
-	elif entrance.direction.x < 0:
-		cell.x = grid_size.x - 1
-	elif entrance.direction.z > 0:
-		cell.z = 0
-	elif entrance.direction.z < 0:
-		cell.z = grid_size.z - 1
+	var cell: Vector3i = local_to_cell(entrance.position)  # clamps onto the wall cell
+	cell.y = floor_level
 	return cell
 
 
@@ -559,7 +551,7 @@ func _nearest_chamber(cell: Vector3i) -> Chamber:
 	var best: Chamber = chambers[0]
 	var best_dist: int = _horizontal_distance(cell, _closest_cell_in(best, cell))
 	for chamber in chambers:
-		var dist: int = _horizontal_distance(cell, _closest_cell_in(best, cell))
+		var dist: int = _horizontal_distance(cell, _closest_cell_in(chamber, cell))
 		if dist < best_dist:
 			best = chamber
 			best_dist = dist
@@ -613,6 +605,44 @@ func _exit_position(cell: Vector3i, wall: Vector3i) -> Vector3:
 
 
 # --- Path Tiles ---
+
+## Corridor from the previous room's exit to this room's start cell.
+## Cells may lie outside this room's grid (negative / >= grid_size), which is fine for cell_to_local.
+func _connect_to_origin() -> void:
+	if not entrance or not has_origin or offset == Vector3.ZERO:
+		return
+
+	var d := Vector3i(entrance.direction)
+	var start_cell: Vector3i = _get_start_cell()
+
+	# first cell just beyond the previous room's exit
+	var o: Vector3 = origin_global - global_position + Vector3(d) * scale_factor * 0.5
+	var origin_cell := Vector3i(
+		floori(o.x / scale_factor + grid_size.x / 2.0),
+		floor_level,
+		floori(o.z / scale_factor + grid_size.z / 2.0))
+
+	var delta: Vector3i = start_cell - origin_cell
+	var fwd: int = delta.x * d.x + delta.z * d.z
+	var lat := Vector3i(delta.x - d.x * fwd, 0, delta.z - d.z * fwd)
+	var lat_step := Vector3i(signi(lat.x), 0, signi(lat.z))
+
+	var first_leg: int = maxi(floori(fwd / 2.0), 0)
+	var path: Array[Vector3i] = [origin_cell]
+	var cell: Vector3i = origin_cell
+	cell = _walk(path, cell, d, first_leg)
+	cell = _walk(path, cell, lat_step, absi(lat.x) + absi(lat.z))
+	cell = _walk(path, cell, d, maxi(fwd - first_leg, 0))
+	paths.append(path)
+
+
+func _walk(path: Array[Vector3i], from: Vector3i, step: Vector3i, count: int) -> Vector3i:
+	var cell: Vector3i = from
+	for _i in count:
+		cell += step
+		path.append(cell)
+	return cell
+
 
 func _build_tiles() -> void:
 	path_tiles.clear()
