@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="GenerationSettings" format=3 uid="uid://b5pfw0r3jxql7"]
+
+[ext_resource type="Script" uid="uid://5rjdn7gw1876" path="res://scripts/endless/RoomSettings.gd" id="1_8wx6w"]
+[ext_resource type="Script" uid="uid://cnckx3abd251y" path="res://scripts/endless/GenerationSettings.gd" id="3_tnuyu"]
+
+[sub_resource type="Resource" id="Resource_86als"]
+script = ExtResource("1_8wx6w")
+start_level = 1
+end_level = 5
+metadata/_custom_type_script = "uid://5rjdn7gw1876"
+
+[sub_resource type="Resource" id="Resource_0f8xn"]
+script = ExtResource("1_8wx6w")
+start_level = 6
+metadata/_custom_type_script = "uid://5rjdn7gw1876"
+
+[sub_resource type="Resource" id="Resource_ha36n"]
+script = ExtResource("1_8wx6w")
+start_level = 11
+end_level = 15
+metadata/_custom_type_script = "uid://5rjdn7gw1876"
+
+[sub_resource type="Resource" id="Resource_4fdvu"]
+script = ExtResource("1_8wx6w")
+start_level = 16
+end_level = 20
+metadata/_custom_type_script = "uid://5rjdn7gw1876"
+
+[sub_resource type="Resource" id="Resource_8pdyp"]
+script = ExtResource("1_8wx6w")
+start_level = 21
+end_level = 25
+metadata/_custom_type_script = "uid://5rjdn7gw1876"
+
+[resource]
+script = ExtResource("3_tnuyu")
+entries = Array[ExtResource("1_8wx6w")]([SubResource("Resource_86als"), SubResource("Resource_0f8xn"), SubResource("Resource_ha36n"), SubResource("Resource_4fdvu"), SubResource("Resource_8pdyp")])
+metadata/_custom_type_script = "uid://cnckx3abd251y"

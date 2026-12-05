@@ -43,3 +43,7 @@ Use this to track issues and ideas
 * Flame breath - Turn your dash into a flame spit attack which deals damage over time. Eating a burning enemy heals you slightly
 * Handling - Increase your turn speed so moving and eating enemies is easier
 * Blood thristy - Fire damages you but eating heals you
+
+## Other
+
+* Make the intro and outros comic panels

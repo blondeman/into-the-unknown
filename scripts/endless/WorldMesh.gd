@@ -1,3 +1,4 @@
+@tool
 class_name WorldMesh
 extends Node3D
 

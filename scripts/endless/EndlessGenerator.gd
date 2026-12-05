@@ -1,13 +1,15 @@
+@tool
 class_name EndlessGenerator
 extends Node3D
 
 @export_group("Settings")
-@export var global_scale: float = 1.0
-@export var max_depth: int = 10
+@export var generation_settings: GenerationSettings
+@export var global_scale: float = 3.0
 @export var max_push_distance: float = 40.0
 
 @export var seed: String
 var rng: RandomNumberGenerator
+var current_settings: RoomSettings
 
 @export var room_scene: PackedScene
 var rooms: Array[Room]
@@ -26,10 +28,20 @@ var rooms: Array[Room]
 @export_group("Items")
 @export var items: Array[PackedScene]
 
+@export_group("Debug")
+@export var draw_room_bounds: bool = false
+@export var preview_settings: RoomSettings
+@export_tool_button("Preview Seed", "ToolAddNode") var preview: Callable = preview_seed
+@export_tool_button("Random Seed", "ToolAddNode") var preview_random: Callable = preview_random_seed
+@export_tool_button("Clear", "Clear") var clear: Callable = clear_preview
+
 signal maze_generated(rooms: Array[Room])
 signal on_seed_changed(seed: String)
 
 func _ready():
+	if Engine.is_editor_hint():
+		return
+	
 	generate_maze()
 	
 	generate_enemies()
@@ -75,6 +87,12 @@ func generate_objects(count_min: int, count_max: int, object_list: Array) -> Arr
 func generate_maze():
 	clear_rooms()
 
+	if Engine.is_editor_hint():
+		current_settings = preview_settings
+	else:
+		current_settings = generation_settings.get_settings(GameManager.endless_score)
+
+
 	if seed == "":
 		random_seed()
 	else:
@@ -91,14 +109,18 @@ func generate_maze():
 
 
 func generate_room(entrance: Doorway = null, depth: int = 0, previous_room: Room = null) -> Room:
-	var room_settings: RoomSettings = RoomSettings.new().load_setting(GameManager.endless_score)
-
+	if len(rooms) >= current_settings.max_rooms:
+		return null
+	
 	var new_room: Room = room_scene.instantiate()
+	new_room.debug_room_bound = draw_room_bounds
 	new_room.set_rng(rng)
 	new_room.set_scale_factor(global_scale)
-	new_room.set_max_depth(max_depth)
+	new_room.set_max_depth(current_settings.max_depth)
 	add_child(new_room)
-	new_room.generate(entrance, depth, previous_room, room_settings)
+	if Engine.is_editor_hint():
+		new_room.owner = get_tree().edited_scene_root
+	new_room.generate(entrance, depth, previous_room, current_settings)
 
 	if not new_room.resolve_overlaps(rooms, max_push_distance * global_scale):
 		new_room.queue_free()
@@ -110,8 +132,10 @@ func generate_room(entrance: Doorway = null, depth: int = 0, previous_room: Room
 
 
 func clear_rooms():
+	world_mesh.clear_rooms()
 	for room in rooms:
-		room.queue_free()
+		if is_instance_valid(room):
+			room.queue_free()
 	rooms.clear()
 
 
@@ -140,3 +164,20 @@ func branch_room(room: Room) -> Array[Room]:
 		room.remove_exit(exit)
 
 	return new_rooms
+
+
+func preview_seed():
+	if not Engine.is_editor_hint():
+		return
+	generate_maze()
+
+
+func preview_random_seed():
+	random_seed()
+	preview_seed()
+
+
+func clear_preview():
+	if not Engine.is_editor_hint():
+		return
+	clear_rooms()

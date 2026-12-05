@@ -1,3 +1,4 @@
+@tool
 class_name Doorway
 
 const cardinals: Array[Vector3i] = [Vector3i(1,0,0),Vector3i(0,0,1),Vector3i(-1,0,0),Vector3i(0,0,-1)]

@@ -1,3 +1,4 @@
+@tool
 class_name Room
 extends Node3D
 
@@ -24,7 +25,7 @@ var has_origin: bool = false
 var offset: Vector3 = Vector3.ZERO
 
 @export var exit_scene: PackedScene
-@export var debug_room_bound: bool = false
+var debug_room_bound: bool = false
 var _debug_bound_mesh: MeshInstance3D
 
 @export_group("Chambers")
@@ -322,7 +323,9 @@ func generate_hole() -> void:
 		var new_exit_scene = exit_scene.instantiate() as Destructible
 		add_child(new_exit_scene)
 		new_exit_scene.position = cell_to_local(random_cell)
-		new_exit_scene.on_destroyed.connect(hole_entered)
+		
+		if not Engine.is_editor_hint():
+			new_exit_scene.on_destroyed.connect(hole_entered)
 
 
 func hole_entered() -> void:
