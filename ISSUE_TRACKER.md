@@ -10,9 +10,8 @@ Use this to track issues and ideas
 |Level height variation|-|
 |Level theme variation|-|
 |Small levels can be generated with bad seeds|Fixed by nudging overlapping rooms|
-|-|-|
-|-|-|
-|-|-|
+|WorldEnvironment settings dont get set yet|-|
+|Generating level meshes may be inefficient as each room generation calls a rebuild|-|
 |-|-|
 |-|-|
 |-|-|

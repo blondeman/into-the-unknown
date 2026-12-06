@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://creytclly0eo6"]
+
+[ext_resource type="PackedScene" uid="uid://lei6v2tjk1yh" path="res://scenes/environment/endless/room_resources/wall.tscn" id="1_0jrdu"]
+[ext_resource type="Shader" uid="uid://cdidk8h428sne" path="res://shaders/cel-shader-base.gdshader" id="2_uylpd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0jrdu"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_uylpd")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/color = Color(0.6784314, 0.48235294, 0.24705882, 1)
+shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
+shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0)
+shader_parameter/uv_scale = Vector2(3, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uylpd"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_uylpd")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/color = Color(0.5255261, 0.3979131, 0.1042592, 1)
+shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
+shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0)
+shader_parameter/uv_scale = Vector2(3, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u76ha"]
+size = Vector3(0.8, 0.4, 0.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hvf04"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_uylpd")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/color = Color(0.5255261, 0.3979131, 0.1042592, 1)
+shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
+shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0)
+shader_parameter/uv_scale = Vector2(3, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7psxi"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_uylpd")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/color = Color(0.5255261, 0.3979131, 0.1042592, 1)
+shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
+shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0)
+shader_parameter/uv_scale = Vector2(3, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u76ha"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_uylpd")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/color = Color(0.6861634, 0.2683644, 0.0988205, 1)
+shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
+shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0)
+shader_parameter/uv_scale = Vector2(3, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hvf04"]
+size = Vector3(3, 0.3, 0.3)
+
+[node name="wall" unique_id=614597776 instance=ExtResource("1_0jrdu")]
+material_override = SubResource("ShaderMaterial_0jrdu")
+
+[node name="brick" type="MeshInstance3D" parent="." index="1" unique_id=830715775]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.007257107, -0.40292227, 0.8341903)
+material_override = SubResource("ShaderMaterial_uylpd")
+mesh = SubResource("BoxMesh_u76ha")
+
+[node name="brick2" type="MeshInstance3D" parent="." index="2" unique_id=827918895]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.007257142, 0.7770513, 0.03051295)
+material_override = SubResource("ShaderMaterial_hvf04")
+mesh = SubResource("BoxMesh_u76ha")
+
+[node name="brick3" type="MeshInstance3D" parent="." index="3" unique_id=2062917605]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.007257181, 0.07044852, -0.8647033)
+material_override = SubResource("ShaderMaterial_7psxi")
+mesh = SubResource("BoxMesh_u76ha")
+
+[node name="lining" type="MeshInstance3D" parent="." index="4" unique_id=1870165932]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1.5, 0)
+material_override = SubResource("ShaderMaterial_u76ha")
+mesh = SubResource("BoxMesh_hvf04")

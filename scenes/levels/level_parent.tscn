@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://q050ymwkjbq5" path="res://scripts/NavmeshUpdater.gd" id="1_tc3is"]
 [ext_resource type="PackedScene" uid="uid://8qs4lkeubudv" path="res://scenes/player/player.tscn" id="2_posob"]
 [ext_resource type="PackedScene" uid="uid://skfb6kiybidb" path="res://scenes/camera.tscn" id="3_8bln1"]
+[ext_resource type="Script" uid="uid://c5idfwf3xvbpj" path="res://scripts/EnvironmentSettings.gd" id="4_posob"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_c6p1j"]
 resource_local_to_scene = true
@@ -49,3 +50,4 @@ shadow_opacity = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2081714253]
 environment = SubResource("Environment_8bln1")
+script = ExtResource("4_posob")

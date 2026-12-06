@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://vjb6pb0m1lac"]
+
+[ext_resource type="PackedScene" uid="uid://lei6v2tjk1yh" path="res://scenes/environment/endless/room_resources/wall.tscn" id="1_322dw"]
+[ext_resource type="Shader" uid="uid://cdidk8h428sne" path="res://shaders/cel-shader-base.gdshader" id="2_dkhg3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rh7kt"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_dkhg3")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/color = Color(0.32, 0.32, 0.32, 1)
+shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
+shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0)
+shader_parameter/uv_scale = Vector2(3, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[node name="wall" unique_id=614597776 instance=ExtResource("1_322dw")]
+material_override = SubResource("ShaderMaterial_rh7kt")

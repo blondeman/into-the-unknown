@@ -11,12 +11,21 @@ enum RoomTheme {
 }
 
 @export var start_level: int = 0
-@export var end_level: int = 10
 
 @export_group("Generation")
-@export var theme: RoomTheme = RoomTheme.Desert
 @export var max_rooms: int = 10
 @export var max_depth: int = 10
+
+@export_group("Environment")
+@export var theme: RoomTheme = RoomTheme.Desert
+@export var wall: PackedScene
+@export var floor_material: Material
+@export var background_color: Color
+@export var ambient_light_color: Color
+
+@export_subgroup("Volumetric Fog", "volumetric_fog_")
+@export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var volumetric_fog: bool = false
+@export var volumetric_fog_density: float = 0.05
 
 @export_group("Room")
 @export var min_room_size: int = 5

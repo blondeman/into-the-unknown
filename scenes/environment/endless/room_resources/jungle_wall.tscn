@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bdlcs3lusqfaa"]
+
+[ext_resource type="PackedScene" uid="uid://lei6v2tjk1yh" path="res://scenes/environment/endless/room_resources/wall.tscn" id="1_h5q7o"]
+[ext_resource type="Shader" uid="uid://cdidk8h428sne" path="res://shaders/cel-shader-base.gdshader" id="2_pgdo2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kbuxu"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_pgdo2")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/color = Color(0.019666648, 0.59, 0, 1)
+shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
+shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0)
+shader_parameter/uv_scale = Vector2(3, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5q7o"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_pgdo2")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/color = Color(0.5255261, 0.3979131, 0.1042592, 1)
+shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
+shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0)
+shader_parameter/uv_scale = Vector2(3, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pgdo2"]
+size = Vector3(0.2, 1.548, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kbuxu"]
+size = Vector3(0.2, 3.491, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ueepx"]
+size = Vector3(0.2, 2.361, 0.3)
+
+[node name="wall" unique_id=614597776 instance=ExtResource("1_h5q7o")]
+material_override = SubResource("ShaderMaterial_kbuxu")
+
+[node name="stick1" type="MeshInstance3D" parent="." index="1" unique_id=660378385]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.007257142, 1.0028814, 1.0438666)
+material_override = SubResource("ShaderMaterial_h5q7o")
+mesh = SubResource("BoxMesh_pgdo2")
+
+[node name="stick2" type="MeshInstance3D" parent="." index="2" unique_id=915792916]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.007257142, 0.7184197, 0.19279885)
+material_override = SubResource("ShaderMaterial_h5q7o")
+mesh = SubResource("BoxMesh_kbuxu")
+
+[node name="stick3" type="MeshInstance3D" parent="." index="3" unique_id=114923937]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.007257142, 0.91642594, -0.7455685)
+material_override = SubResource("ShaderMaterial_h5q7o")
+mesh = SubResource("BoxMesh_ueepx")

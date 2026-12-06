@@ -11,9 +11,11 @@ extends Node3D
 var rng: RandomNumberGenerator
 var current_settings: RoomSettings
 
+@export_group("Refs")
 @export var room_scene: PackedScene
 var rooms: Array[Room]
 @export var world_mesh: WorldMesh
+@export var environment: EnvironmentSettings
 
 @export_group("Enemies")
 @export var enemies: Array[PackedScene]
@@ -30,7 +32,8 @@ var rooms: Array[Room]
 
 @export_group("Debug")
 @export var draw_room_bounds: bool = false
-@export var preview_settings: RoomSettings
+@export var preview_level: int = 0
+@export var override_preview_settings: RoomSettings
 @export_tool_button("Preview Seed", "ToolAddNode") var preview: Callable = preview_seed
 @export_tool_button("Random Seed", "ToolAddNode") var preview_random: Callable = preview_random_seed
 @export_tool_button("Clear", "Clear") var clear: Callable = clear_preview
@@ -86,12 +89,18 @@ func generate_objects(count_min: int, count_max: int, object_list: Array) -> Arr
 ## unloads them later based on where the target is.
 func generate_maze():
 	clear_rooms()
-
+	
 	if Engine.is_editor_hint():
-		current_settings = preview_settings
+		if override_preview_settings != null:
+			current_settings = override_preview_settings
+		else:
+			current_settings = generation_settings.get_settings(preview_level)
 	else:
 		current_settings = generation_settings.get_settings(GameManager.endless_score)
 
+	world_mesh.set_settings(current_settings)
+	if environment:
+		environment.set_theme(current_settings)
 
 	if seed == "":
 		random_seed()

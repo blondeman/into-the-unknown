@@ -2,9 +2,9 @@
 class_name WorldMesh
 extends Node3D
 
-@export var floor_material: Material
-@export var wall: PackedScene
-@export var wall_rotation_offset: float = 0.0 # degrees around Y
+var room_settings: RoomSettings
+
+@export var floor_thickness: float = 0.1
 
 @export_flags_3d_physics var collision_layer: int = 1
 @export_flags_3d_physics var collision_mask: int = 1
@@ -35,6 +35,10 @@ class Tile extends RefCounted:
 
 
 # --- Room registration (rebuilds are coalesced to once per frame) ---
+
+func set_settings(_room_settings: RoomSettings):
+	room_settings = _room_settings
+
 
 func add_room(room: Room) -> void:
 	if room in _rooms:
@@ -179,17 +183,20 @@ func _build_geometry() -> void:
 	_clear_geometry()
 
 	# Compute wall dimensions by temporarily instantiating the PackedScene
-	var wall_aabb = AABB(Vector3.ZERO, Vector3(1.0, 2.5, 0.1))
-	if wall:
-		var temp_node = wall.instantiate() as Node3D
+	var wall_aabb = AABB(Vector3.ZERO, Vector3(0.1, 2.5, 1.0))
+	var wall_center := Vector3.ZERO
+	if room_settings.wall:
+		var temp_node = room_settings.wall.instantiate() as Node3D
 		if temp_node:
+			temp_node.transform = Transform3D.IDENTITY   # measure in the wall's own local space
 			wall_aabb = _get_node_aabb(temp_node)
+			wall_center = wall_aabb.get_center()
 			temp_node.queue_free()
 
 	var wall_size = wall_aabb.size
-	if wall_size.x <= 0.0: wall_size.x = 1.0
+	if wall_size.x <= 0.0: wall_size.x = 0.1
 	if wall_size.y <= 0.0: wall_size.y = 2.5
-	if wall_size.z <= 0.0: wall_size.z = 0.1
+	if wall_size.z <= 0.0: wall_size.z = 1.0
 
 	var columns: Dictionary = _collect_tiles()
 
@@ -199,20 +206,20 @@ func _build_geometry() -> void:
 
 	for column in columns.values():
 		for tile in column:
-			_add_floor(floor_st, tile, wall_size.z)
+			_add_floor(floor_st, tile, floor_thickness)
 			floor_count += 1
 
 			for side in sides:
 				if _is_connected(tile, side, columns):
 					continue
-				_instantiate_wall(tile, side, wall_size)
+				_instantiate_wall(tile, side, wall_size, wall_center)
 
 	# Commit Floor Mesh & Collider
 	var mesh := ArrayMesh.new()
 	if floor_count > 0:
 		floor_st.commit(mesh)
-		if floor_material:
-			mesh.surface_set_material(mesh.get_surface_count() - 1, _prepare_material(floor_material))
+		if room_settings.floor_material:
+			mesh.surface_set_material(mesh.get_surface_count() - 1, _prepare_material(room_settings.floor_material))
 
 	if mesh.get_surface_count() > 0:
 		var instance := MeshInstance3D.new()
@@ -274,8 +281,8 @@ func _add_floor(st: SurfaceTool, tile: Tile, thickness: float) -> void:
 	_add_quad(st, [t3, t0, b0, b3], [Vector2(0, 0), Vector2(1, 0), Vector2(1, thickness), Vector2(0, thickness)], (t0 - t3).cross(b3 - t3).normalized(), false)
 
 
-func _instantiate_wall(tile: Tile, side: Vector2i, wall_size: Vector3) -> void:
-	if not wall:
+func _instantiate_wall(tile: Tile, side: Vector2i, wall_size: Vector3, wall_center: Vector3) -> void:
+	if not room_settings.wall:
 		return
 
 	var s: float = _scale
@@ -310,7 +317,7 @@ func _instantiate_wall(tile: Tile, side: Vector2i, wall_size: Vector3) -> void:
 	var segment_vector = end_3d - start_3d
 	var segment_length = segment_vector.length()
 
-	var count_x = maxi(1, roundi(segment_length / wall_size.x))
+	var count_x = maxi(1, roundi(segment_length / wall_size.z))
 	var count_y = maxi(1, roundi(segment_height / wall_size.y))
 
 	var actual_step_x = segment_length / count_x
@@ -319,15 +326,11 @@ func _instantiate_wall(tile: Tile, side: Vector2i, wall_size: Vector3) -> void:
 	var forward_dir = segment_vector.normalized()
 	var up_dir = Vector3.UP
 	var right_dir = up_dir.cross(forward_dir).normalized()
-	var basis = Basis(right_dir, up_dir, forward_dir)
-
-	# Apply rotation offset around the Y axis if configured
-	if wall_rotation_offset != 0.0:
-		basis = basis.rotated(Vector3.UP, deg_to_rad(wall_rotation_offset))
+	var wall_basis := Basis(right_dir, up_dir, forward_dir)
 
 	for i in range(count_x):
 		for j in range(count_y):
-			var instance = wall.instantiate() as Node3D
+			var instance = room_settings.wall.instantiate() as Node3D
 			if not instance:
 				continue
 
@@ -337,7 +340,7 @@ func _instantiate_wall(tile: Tile, side: Vector2i, wall_size: Vector3) -> void:
 			var pos = start_3d + forward_dir * ((i + 0.5) * actual_step_x) + Vector3.UP * (base_y + (j + 0.5) * actual_step_y)
 
 			add_child(instance)
-			instance.transform = Transform3D(basis, pos)
+			instance.transform = Transform3D(wall_basis, pos - wall_basis * wall_center)
 			_geometry.append(instance)
 
 
