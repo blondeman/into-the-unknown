@@ -8,13 +8,13 @@ Use this to track issues and ideas
 |-|-|
 |Enemies get stuck on corners|Fixed for endless, but level enemies now dont move at all. Setting path desired to 1m fixes this for level, 0.4m for endless|
 |Level height variation|-|
-|Level theme variation|-|
+|Level theme variation|Done|
 |Small levels can be generated with bad seeds|Fixed by nudging overlapping rooms|
-|WorldEnvironment settings dont get set yet|-|
+|WorldEnvironment settings dont get set yet|Done|
 |Generating level meshes may be inefficient as each room generation calls a rebuild|-|
-|-|-|
-|-|-|
-|-|-|
+|Pause menu|-|
+|Settings menu, entire menu system may need to be revamped along with pause menu|-|
+|Music variation, each theme should have its own music|Done|
 |-|-|
 
 ## IDEAS
@@ -30,7 +30,7 @@ Use this to track issues and ideas
 * Snake length - Increases chance to get hit
 * Stage size - Increases number of rooms generated
 * Stronger enemies - Enemies that take multiple hits and deal more damage
-* Room theme - changes every few levels, looping upon completion
+* Enemy Variation - Enemies with different abilities like a teleporting mage
 
 ## Item Effects
 

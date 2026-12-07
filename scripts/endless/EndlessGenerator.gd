@@ -3,13 +3,12 @@ class_name EndlessGenerator
 extends Node3D
 
 @export_group("Settings")
-@export var generation_settings: GenerationSettings
+var current_settings: RoomSettings
 @export var global_scale: float = 3.0
 @export var max_push_distance: float = 40.0
 
 @export var seed: String
 var rng: RandomNumberGenerator
-var current_settings: RoomSettings
 
 @export_group("Refs")
 @export var room_scene: PackedScene
@@ -45,6 +44,9 @@ func _ready():
 	if Engine.is_editor_hint():
 		return
 	
+	current_settings = GameManager.get_endless_settings()
+	
+	random_seed()
 	generate_maze()
 	
 	generate_enemies()
@@ -62,6 +64,7 @@ func random_seed():
 	rng.randomize()
 	seed = str(rng.seed)
 	rng.seed = hash(seed)
+	on_seed_changed.emit(seed)
 
 
 func generate_enemies():
@@ -93,21 +96,10 @@ func generate_maze():
 	if Engine.is_editor_hint():
 		if override_preview_settings != null:
 			current_settings = override_preview_settings
-		else:
-			current_settings = generation_settings.get_settings(preview_level)
-	else:
-		current_settings = generation_settings.get_settings(GameManager.endless_score)
 
 	world_mesh.set_settings(current_settings)
 	if environment:
 		environment.set_theme(current_settings)
-
-	if seed == "":
-		random_seed()
-	else:
-		rng = RandomNumberGenerator.new()
-		rng.seed = hash(seed)
-	on_seed_changed.emit(seed)
 
 	# breadth-first, so sibling branches get space before any one branch runs deep
 	var queue: Array[Room] = [generate_room()]

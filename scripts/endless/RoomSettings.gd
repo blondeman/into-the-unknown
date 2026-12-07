@@ -18,10 +18,11 @@ enum RoomTheme {
 
 @export_group("Environment")
 @export var theme: RoomTheme = RoomTheme.Desert
+@export var song: MusicManager.Song = MusicManager.Song.None
 @export var wall: PackedScene
 @export var floor_material: Material
-@export var background_color: Color
-@export var ambient_light_color: Color
+@export var background_color: Color = Color("1d1d1d")
+@export var ambient_light_color: Color = Color("652400")
 
 @export_subgroup("Volumetric Fog", "volumetric_fog_")
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var volumetric_fog: bool = false

@@ -16,13 +16,12 @@
 [node name="endless_generator" type="Node3D" unique_id=859133285 node_paths=PackedStringArray("world_mesh") groups=["endless_generator"]]
 script = ExtResource("1_2qu65")
 generation_settings = ExtResource("2_p4pg1")
-seed = "8539441069879717167"
 room_scene = ExtResource("2_72jur")
-world_mesh = NodePath("world_mesh")
 enemies = Array[PackedScene]([ExtResource("3_888cg"), ExtResource("4_06ais")])
 structures = Array[PackedScene]([ExtResource("5_wowbp"), ExtResource("6_ln53f"), ExtResource("7_p4pg1"), ExtResource("8_v8864"), ExtResource("9_yoiep")])
 items = Array[PackedScene]([ExtResource("5_06ais")])
 preview_level = 10
+world_mesh = NodePath("world_mesh")
 
 [node name="world_mesh" type="Node3D" parent="." unique_id=702924837]
 script = ExtResource("6_qamvx")

@@ -16,6 +16,7 @@
 script = ExtResource("1_8wx6w")
 max_rooms = 6
 max_depth = 3
+song = 5
 wall = ExtResource("3_kosfw")
 floor_material = ExtResource("2_kosfw")
 min_exit_count = 2
@@ -27,9 +28,11 @@ start_level = 5
 max_rooms = 7
 max_depth = 5
 theme = 1
+song = 2
 wall = ExtResource("4_1yc2v")
 floor_material = ExtResource("4_xwkef")
-volumetric_fog = null
+background_color = Color(0.029741718, 0.14048886, 0.04352671, 1)
+ambient_light_color = Color(0.060343146, 0.2794588, 0.13538232, 1)
 metadata/_custom_type_script = "uid://5rjdn7gw1876"
 
 [sub_resource type="Resource" id="Resource_ha36n"]
@@ -38,9 +41,10 @@ start_level = 10
 max_rooms = 13
 max_depth = 4
 theme = 2
+song = 7
 wall = ExtResource("5_w2m6d")
 floor_material = ExtResource("6_0b22b")
-volumetric_fog = null
+ambient_light_color = Color(0.57, 0.45885, 0.19950001, 1)
 min_room_size = 15
 max_room_size = 25
 min_chamber_count = 1
@@ -55,25 +59,34 @@ metadata/_custom_type_script = "uid://5rjdn7gw1876"
 script = ExtResource("1_8wx6w")
 start_level = 15
 theme = 3
+song = 3
 wall = ExtResource("6_g78dt")
 floor_material = ExtResource("8_xwkef")
-volumetric_fog = null
+background_color = Color(0.43, 0.43, 0.43, 1)
+ambient_light_color = Color(0, 0, 0, 1)
+volumetric_fog = true
+volumetric_fog_density = 0.01
 metadata/_custom_type_script = "uid://5rjdn7gw1876"
 
 [sub_resource type="Resource" id="Resource_8pdyp"]
 script = ExtResource("1_8wx6w")
 start_level = 20
 theme = 4
+song = 1
 wall = ExtResource("7_xwkef")
 floor_material = ExtResource("6_0b22b")
-volumetric_fog = null
+background_color = Color(0, 0, 0, 1)
+ambient_light_color = Color(0, 0, 0, 1)
 metadata/_custom_type_script = "uid://5rjdn7gw1876"
 
 [sub_resource type="Resource" id="Resource_xwkef"]
 script = ExtResource("1_8wx6w")
 start_level = 1
+song = 5
 wall = ExtResource("3_kosfw")
 floor_material = ExtResource("2_kosfw")
+background_color = Color(0, 0, 0, 1)
+ambient_light_color = Color(0, 0, 0, 1)
 metadata/_custom_type_script = "uid://5rjdn7gw1876"
 
 [resource]

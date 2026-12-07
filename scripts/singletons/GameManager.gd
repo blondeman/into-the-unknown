@@ -16,7 +16,6 @@ const LEVEL_PATHS: Dictionary = {
 
 var global_scene_paths: Array[String] = [
 	"res://scenes/performance_monitor.tscn",
-	"res://scenes/music_manager.tscn",
 ]
 var transition_path: String = "res://scenes/levels/transition.tscn"
 
@@ -35,6 +34,8 @@ var enemy_count: int = 0
 var building_count: int = 0
 var score: int = 0
 var endless_score: int = 0
+
+var endless_generation_settings: GenerationSettings = preload("res://resources/endless_settings/generation_settings.tres")
 
 func _ready() -> void:
 	for path in global_scene_paths:
@@ -56,9 +57,11 @@ func load_outro():
 	load_level(LEVEL_ID_OUTRO)
 
 func load_menu():
+	MusicManager.queue_track(MusicManager.Song.Snakeboots)
 	load_level(LEVEL_ID_MENU)
 
 func load_endless():
+	MusicManager.queue_track(endless_generation_settings.get_settings(endless_score+1).song)
 	load_level(LEVEL_ID_ENDLESS)
 
 
@@ -74,6 +77,8 @@ func load_level(level: int) -> void:
 	if not LEVEL_PATHS.has(level):
 		push_warning("No level registered for id %d" % level)
 		return
+
+	MusicManager.transition_next_track()
 
 	if current_level_id == LEVEL_ID_ENDLESS and level == LEVEL_ID_ENDLESS:
 		add_endless_score()
@@ -170,3 +175,13 @@ func add_endless_score():
 
 func find_player() -> PlayerController:
 	return get_tree().get_first_node_in_group("player") as PlayerController
+
+
+func get_endless_settings() -> RoomSettings:
+	return endless_generation_settings.get_settings(endless_score)
+
+
+## MEANT FOR DEBUGGING
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("debug"):
+		load_endless()
