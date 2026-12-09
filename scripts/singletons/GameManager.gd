@@ -178,7 +178,11 @@ func find_player() -> PlayerController:
 
 
 func get_endless_settings() -> RoomSettings:
-	return endless_generation_settings.get_settings(endless_score)
+	return get_endless_settings_for_level(endless_score)
+
+
+func get_endless_settings_for_level(level: int) -> RoomSettings:
+	return endless_generation_settings.get_settings(level)
 
 
 ## MEANT FOR DEBUGGING

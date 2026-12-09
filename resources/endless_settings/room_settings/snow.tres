@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RoomSettings" format=3 uid="uid://daksiyo6rocwi"]
+
+[ext_resource type="Material" uid="uid://d2svm8dktgrc7" path="res://textures/snow.tres" id="1_2n54p"]
+[ext_resource type="Script" uid="uid://5rjdn7gw1876" path="res://scripts/endless/RoomSettings.gd" id="2_xwx7b"]
+[ext_resource type="PackedScene" uid="uid://cwd43ymevi4qj" path="res://scenes/environment/endless/room_resources/snow_wall.tscn" id="3_q8lac"]
+
+[resource]
+script = ExtResource("2_xwx7b")
+start_level = 15
+theme = 3
+song = 3
+wall = ExtResource("3_q8lac")
+floor_material = ExtResource("1_2n54p")
+background_color = Color(0.43, 0.43, 0.43, 1)
+ambient_light_color = Color(0, 0, 0, 1)
+volumetric_fog = true
+volumetric_fog_density = 0.01
+metadata/_custom_type_script = "uid://5rjdn7gw1876"

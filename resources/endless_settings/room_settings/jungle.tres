@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RoomSettings" format=3 uid="uid://c8rppaogq6uo3"]
+
+[ext_resource type="Material" uid="uid://b2ginmgn8p1r6" path="res://textures/grass.tres" id="1_d7pk2"]
+[ext_resource type="Script" uid="uid://5rjdn7gw1876" path="res://scripts/endless/RoomSettings.gd" id="2_ji4v6"]
+[ext_resource type="PackedScene" uid="uid://bdlcs3lusqfaa" path="res://scenes/environment/endless/room_resources/jungle_wall.tscn" id="3_gq6k7"]
+
+[resource]
+script = ExtResource("2_ji4v6")
+start_level = 5
+max_rooms = 7
+max_depth = 5
+theme = 1
+song = 2
+wall = ExtResource("3_gq6k7")
+floor_material = ExtResource("1_d7pk2")
+background_color = Color(0.029741718, 0.14048886, 0.04352671, 1)
+ambient_light_color = Color(0.060343146, 0.2794588, 0.13538232, 1)
+metadata/_custom_type_script = "uid://5rjdn7gw1876"

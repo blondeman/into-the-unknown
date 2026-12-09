@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RoomSettings" format=3 uid="uid://s5p2y7pc7tbj"]
+
+[ext_resource type="Material" uid="uid://bycwbl88xnji4" path="res://textures/checkerboard.tres" id="1_ks7df"]
+[ext_resource type="Script" uid="uid://5rjdn7gw1876" path="res://scripts/endless/RoomSettings.gd" id="2_8jf2j"]
+[ext_resource type="PackedScene" uid="uid://vjb6pb0m1lac" path="res://scenes/environment/endless/room_resources/cave_wall.tscn" id="3_r5jud"]
+
+[resource]
+script = ExtResource("2_8jf2j")
+start_level = 20
+theme = 4
+song = 1
+wall = ExtResource("3_r5jud")
+floor_material = ExtResource("1_ks7df")
+background_color = Color(0, 0, 0, 1)
+ambient_light_color = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://5rjdn7gw1876"

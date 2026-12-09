@@ -2,82 +2,13 @@
 
 [ext_resource type="Script" uid="uid://5rjdn7gw1876" path="res://scripts/endless/RoomSettings.gd" id="1_8wx6w"]
 [ext_resource type="Material" uid="uid://youjgt8kd7q2" path="res://textures/sand.tres" id="2_kosfw"]
+[ext_resource type="Resource" uid="uid://b4jix1q80oe6a" path="res://resources/endless_settings/room_settings/desert.tres" id="2_w2m6d"]
+[ext_resource type="Resource" uid="uid://c8rppaogq6uo3" path="res://resources/endless_settings/room_settings/jungle.tres" id="3_g78dt"]
 [ext_resource type="PackedScene" uid="uid://creytclly0eo6" path="res://scenes/environment/endless/room_resources/desert_wall.tscn" id="3_kosfw"]
 [ext_resource type="Script" uid="uid://cnckx3abd251y" path="res://scripts/endless/GenerationSettings.gd" id="3_tnuyu"]
-[ext_resource type="PackedScene" uid="uid://bdlcs3lusqfaa" path="res://scenes/environment/endless/room_resources/jungle_wall.tscn" id="4_1yc2v"]
-[ext_resource type="Material" uid="uid://b2ginmgn8p1r6" path="res://textures/grass.tres" id="4_xwkef"]
-[ext_resource type="PackedScene" uid="uid://bolxh0k38sunl" path="res://scenes/environment/endless/room_resources/castle_wall.tscn" id="5_w2m6d"]
-[ext_resource type="Material" uid="uid://bycwbl88xnji4" path="res://textures/checkerboard.tres" id="6_0b22b"]
-[ext_resource type="PackedScene" uid="uid://cwd43ymevi4qj" path="res://scenes/environment/endless/room_resources/snow_wall.tscn" id="6_g78dt"]
-[ext_resource type="PackedScene" uid="uid://vjb6pb0m1lac" path="res://scenes/environment/endless/room_resources/cave_wall.tscn" id="7_xwkef"]
-[ext_resource type="Material" uid="uid://d2svm8dktgrc7" path="res://textures/snow.tres" id="8_xwkef"]
-
-[sub_resource type="Resource" id="Resource_86als"]
-script = ExtResource("1_8wx6w")
-max_rooms = 6
-max_depth = 3
-song = 5
-wall = ExtResource("3_kosfw")
-floor_material = ExtResource("2_kosfw")
-min_exit_count = 2
-metadata/_custom_type_script = "uid://5rjdn7gw1876"
-
-[sub_resource type="Resource" id="Resource_0f8xn"]
-script = ExtResource("1_8wx6w")
-start_level = 5
-max_rooms = 7
-max_depth = 5
-theme = 1
-song = 2
-wall = ExtResource("4_1yc2v")
-floor_material = ExtResource("4_xwkef")
-background_color = Color(0.029741718, 0.14048886, 0.04352671, 1)
-ambient_light_color = Color(0.060343146, 0.2794588, 0.13538232, 1)
-metadata/_custom_type_script = "uid://5rjdn7gw1876"
-
-[sub_resource type="Resource" id="Resource_ha36n"]
-script = ExtResource("1_8wx6w")
-start_level = 10
-max_rooms = 13
-max_depth = 4
-theme = 2
-song = 7
-wall = ExtResource("5_w2m6d")
-floor_material = ExtResource("6_0b22b")
-ambient_light_color = Color(0.57, 0.45885, 0.19950001, 1)
-min_room_size = 15
-max_room_size = 25
-min_chamber_count = 1
-max_chamber_count = 2
-min_chamber_size = 10
-max_chamber_size = 15
-min_exit_count = 4
-max_exit_count = 4
-metadata/_custom_type_script = "uid://5rjdn7gw1876"
-
-[sub_resource type="Resource" id="Resource_4fdvu"]
-script = ExtResource("1_8wx6w")
-start_level = 15
-theme = 3
-song = 3
-wall = ExtResource("6_g78dt")
-floor_material = ExtResource("8_xwkef")
-background_color = Color(0.43, 0.43, 0.43, 1)
-ambient_light_color = Color(0, 0, 0, 1)
-volumetric_fog = true
-volumetric_fog_density = 0.01
-metadata/_custom_type_script = "uid://5rjdn7gw1876"
-
-[sub_resource type="Resource" id="Resource_8pdyp"]
-script = ExtResource("1_8wx6w")
-start_level = 20
-theme = 4
-song = 1
-wall = ExtResource("7_xwkef")
-floor_material = ExtResource("6_0b22b")
-background_color = Color(0, 0, 0, 1)
-ambient_light_color = Color(0, 0, 0, 1)
-metadata/_custom_type_script = "uid://5rjdn7gw1876"
+[ext_resource type="Resource" uid="uid://ddawq8q82g1lm" path="res://resources/endless_settings/room_settings/castle.tres" id="4_xwkef"]
+[ext_resource type="Resource" uid="uid://daksiyo6rocwi" path="res://resources/endless_settings/room_settings/snow.tres" id="5_0b22b"]
+[ext_resource type="Resource" uid="uid://s5p2y7pc7tbj" path="res://resources/endless_settings/room_settings/cave.tres" id="6_mq25d"]
 
 [sub_resource type="Resource" id="Resource_xwkef"]
 script = ExtResource("1_8wx6w")
@@ -91,6 +22,6 @@ metadata/_custom_type_script = "uid://5rjdn7gw1876"
 
 [resource]
 script = ExtResource("3_tnuyu")
-entries = Array[ExtResource("1_8wx6w")]([SubResource("Resource_86als"), SubResource("Resource_0f8xn"), SubResource("Resource_ha36n"), SubResource("Resource_4fdvu"), SubResource("Resource_8pdyp")])
+entries = Array[ExtResource("1_8wx6w")]([ExtResource("2_w2m6d"), ExtResource("3_g78dt"), ExtResource("4_xwkef"), ExtResource("5_0b22b"), ExtResource("6_mq25d")])
 fallback = SubResource("Resource_xwkef")
 metadata/_custom_type_script = "uid://cnckx3abd251y"

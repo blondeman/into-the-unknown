@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RoomSettings" format=3 uid="uid://b4jix1q80oe6a"]
+
+[ext_resource type="Material" uid="uid://youjgt8kd7q2" path="res://textures/sand.tres" id="1_ext6w"]
+[ext_resource type="Script" uid="uid://5rjdn7gw1876" path="res://scripts/endless/RoomSettings.gd" id="2_1y4tc"]
+[ext_resource type="PackedScene" uid="uid://creytclly0eo6" path="res://scenes/environment/endless/room_resources/desert_wall.tscn" id="3_410yt"]
+
+[resource]
+script = ExtResource("2_1y4tc")
+max_rooms = 6
+max_depth = 3
+song = 5
+wall = ExtResource("3_410yt")
+floor_material = ExtResource("1_ext6w")
+min_exit_count = 2
+metadata/_custom_type_script = "uid://5rjdn7gw1876"

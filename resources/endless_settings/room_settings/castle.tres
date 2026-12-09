@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RoomSettings" format=3 uid="uid://ddawq8q82g1lm"]
+
+[ext_resource type="Material" uid="uid://bycwbl88xnji4" path="res://textures/checkerboard.tres" id="1_pjxr5"]
+[ext_resource type="Script" uid="uid://5rjdn7gw1876" path="res://scripts/endless/RoomSettings.gd" id="2_4qq4p"]
+[ext_resource type="PackedScene" uid="uid://bolxh0k38sunl" path="res://scenes/environment/endless/room_resources/castle_wall.tscn" id="3_ll6pw"]
+
+[resource]
+script = ExtResource("2_4qq4p")
+start_level = 10
+max_rooms = 15
+max_depth = 4
+theme = 2
+song = 7
+wall = ExtResource("3_ll6pw")
+floor_material = ExtResource("1_pjxr5")
+ambient_light_color = Color(0.57, 0.45885, 0.19950001, 1)
+min_room_size = 10
+min_chamber_count = 1
+max_chamber_count = 2
+min_chamber_size = 10
+max_chamber_size = 15
+min_exit_count = 4
+max_exit_count = 4
+metadata/_custom_type_script = "uid://5rjdn7gw1876"

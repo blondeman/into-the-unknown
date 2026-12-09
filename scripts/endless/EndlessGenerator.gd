@@ -7,7 +7,7 @@ var current_settings: RoomSettings
 @export var global_scale: float = 3.0
 @export var max_push_distance: float = 40.0
 
-@export var seed: String
+var seed: int
 var rng: RandomNumberGenerator
 
 @export_group("Refs")
@@ -31,8 +31,8 @@ var rooms: Array[Room]
 
 @export_group("Debug")
 @export var draw_room_bounds: bool = false
-@export var preview_level: int = 0
-@export var override_preview_settings: RoomSettings
+@export var preview_set_seed: String = ""
+@export var preview_settings: RoomSettings
 @export_tool_button("Preview Seed", "ToolAddNode") var preview: Callable = preview_seed
 @export_tool_button("Random Seed", "ToolAddNode") var preview_random: Callable = preview_random_seed
 @export_tool_button("Clear", "Clear") var clear: Callable = clear_preview
@@ -62,8 +62,13 @@ func _ready():
 func random_seed():
 	rng = RandomNumberGenerator.new()
 	rng.randomize()
-	seed = str(rng.seed)
-	rng.seed = hash(seed)
+	seed = rng.seed
+	on_seed_changed.emit(seed)
+
+
+func set_string_seed(_seed: String):
+	seed = hash(_seed)
+	rng.seed = seed
 	on_seed_changed.emit(seed)
 
 
@@ -94,8 +99,10 @@ func generate_maze():
 	clear_rooms()
 	
 	if Engine.is_editor_hint():
-		if override_preview_settings != null:
-			current_settings = override_preview_settings
+		if preview_settings != null:
+			current_settings = preview_settings
+		else:
+			return
 
 	world_mesh.set_settings(current_settings)
 	if environment:
@@ -170,12 +177,15 @@ func branch_room(room: Room) -> Array[Room]:
 func preview_seed():
 	if not Engine.is_editor_hint():
 		return
+	set_string_seed(preview_set_seed)
 	generate_maze()
 
 
 func preview_random_seed():
+	if not Engine.is_editor_hint():
+		return
 	random_seed()
-	preview_seed()
+	generate_maze()
 
 
 func clear_preview():
