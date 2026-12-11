@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dlmefbon2fp6n"]
+
+[ext_resource type="Script" uid="uid://c6cbe2a6g63gp" path="res://scripts/ui/MenuManager.gd" id="1_721jg"]
+[ext_resource type="Texture2D" uid="uid://c4gvigt3hr3l7" path="res://ui/menu.svg" id="2_geflf"]
+[ext_resource type="Theme" uid="uid://bixddxke4q20w" path="res://resources/new_theme.tres" id="3_fkd6t"]
+[ext_resource type="PackedScene" uid="uid://btd7l852cb4ad" path="res://scenes/ui/menu.tscn" id="4_fkd6t"]
+[ext_resource type="PackedScene" uid="uid://dopv6qa7mbjdq" path="res://scenes/ui/menu_controls.tscn" id="5_keln3"]
+[ext_resource type="PackedScene" uid="uid://clmw3tl71xbfr" path="res://scenes/ui/menu_credits.tscn" id="6_crctu"]
+[ext_resource type="PackedScene" uid="uid://b3eksiucw2v5c" path="res://scenes/ui/menu_settings.tscn" id="7_sn5u3"]
+[ext_resource type="PackedScene" uid="uid://do6ii3p3lwtmo" path="res://scenes/ui/menu_level_select.tscn" id="8_sn5u3"]
+
+[node name="MenuManager" type="Node" unique_id=325200933 node_paths=PackedStringArray("menu_list")]
+script = ExtResource("1_721jg")
+menu_list = [NodePath("Control/menus/menu"), NodePath("Control/menus/level select"), NodePath("Control/menus/menu_settings"), NodePath("Control/menus/controls"), NodePath("Control/menus/credits")]
+
+[node name="Control" type="Control" parent="." unique_id=2025969798]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=573549097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8509804, 0.627451, 0.4, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=360014507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_geflf")
+expand_mode = 3
+
+[node name="title" type="Label" parent="Control" unique_id=931978415]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -228.0
+offset_top = 25.0
+offset_right = 228.0
+offset_bottom = 116.0
+grow_horizontal = 2
+theme = ExtResource("3_fkd6t")
+theme_override_font_sizes/font_size = 90
+text = "Ouroboros"
+horizontal_alignment = 1
+
+[node name="menus" type="Control" parent="Control" unique_id=1763575080]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="menu" parent="Control/menus" unique_id=2046647390 node_paths=PackedStringArray("level_select", "settings", "controls", "credits") instance=ExtResource("4_fkd6t")]
+layout_mode = 1
+offset_left = -83.0
+offset_right = 83.0
+level_select = NodePath("../level select")
+settings = NodePath("../menu_settings")
+controls = NodePath("../controls")
+credits = NodePath("../credits")
+
+[node name="controls" parent="Control/menus" unique_id=1292870527 instance=ExtResource("5_keln3")]
+visible = false
+layout_mode = 1
+
+[node name="credits" parent="Control/menus" unique_id=381663512 instance=ExtResource("6_crctu")]
+visible = false
+layout_mode = 1
+
+[node name="menu_settings" parent="Control/menus" unique_id=748322598 instance=ExtResource("7_sn5u3")]
+visible = false
+layout_mode = 1
+offset_left = -63.0
+offset_top = -43.0
+offset_right = 63.0
+offset_bottom = 43.0
+
+[node name="level select" parent="Control/menus" unique_id=212214743 instance=ExtResource("8_sn5u3")]
+visible = false
+layout_mode = 1
+offset_top = -118.0
+offset_bottom = 118.0

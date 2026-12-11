@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b3eksiucw2v5c"]
+
+[ext_resource type="Theme" uid="uid://bixddxke4q20w" path="res://resources/new_theme.tres" id="1_ir5hq"]
+[ext_resource type="Script" uid="uid://2vm61xa528q7" path="res://scripts/ui/menus/MenuSettings.gd" id="1_qkodt"]
+
+[node name="menu_settings" type="VBoxContainer" unique_id=748322598]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qkodt")
+
+[node name="Label" type="Label" parent="." unique_id=642340720]
+layout_mode = 2
+theme = ExtResource("1_ir5hq")
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=389711397]
+layout_mode = 2
+
+[node name="back" type="Button" parent="." unique_id=1083105328]
+layout_mode = 2
+theme = ExtResource("1_ir5hq")
+text = "Back"
+
+[connection signal="pressed" from="back" to="." method="back"]

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://do6ii3p3lwtmo"]
+
+[ext_resource type="Theme" uid="uid://bixddxke4q20w" path="res://resources/new_theme.tres" id="1_2vjh4"]
+[ext_resource type="Script" uid="uid://dp7soulanb7fn" path="res://scripts/ui/menus/MenuLevelSelect.gd" id="1_wqy4m"]
+
+[node name="level select" type="VBoxContainer" unique_id=212214743]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = -87.5
+offset_right = 92.0
+offset_bottom = 87.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wqy4m")
+
+[node name="level select" type="Label" parent="." unique_id=1227482094]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("1_2vjh4")
+text = "Level"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=1427199408]
+layout_mode = 2
+
+[node name="level 0" type="Button" parent="." unique_id=1197397882]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_2vjh4")
+text = "Village"
+
+[node name="level 1" type="Button" parent="." unique_id=1604438726]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_2vjh4")
+text = "Dungeon"
+
+[node name="level 2" type="Button" parent="." unique_id=1735933112]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_2vjh4")
+text = "Castle"
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=1161308252]
+layout_mode = 2
+
+[node name="back" type="Button" parent="." unique_id=1439467739]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_2vjh4")
+text = "Back"
+
+[connection signal="pressed" from="level 0" to="." method="_on_level_button_pressed" binds= [0]]
+[connection signal="pressed" from="level 1" to="." method="_on_level_button_pressed" binds= [1]]
+[connection signal="pressed" from="level 2" to="." method="_on_level_button_pressed" binds= [2]]
+[connection signal="pressed" from="back" to="." method="back"]

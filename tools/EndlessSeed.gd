@@ -17,8 +17,8 @@ func _level_changed(level_id: int):
 		visible = false
 
 
-func _seed_changed(_seed: String):
-	seed = _seed
+func _seed_changed(_seed: int):
+	seed = str(_seed)
 	text = "Seed: " + seed
 
 

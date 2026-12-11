@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://btd7l852cb4ad"]
+
+[ext_resource type="Theme" uid="uid://bixddxke4q20w" path="res://resources/new_theme.tres" id="1_7w7rl"]
+[ext_resource type="Script" uid="uid://co0c2ff74wmmi" path="res://scripts/ui/menus/MenuTitle.gd" id="1_wedc3"]
+
+[node name="menu" type="VBoxContainer" unique_id=2046647390]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.99939
+offset_top = -133.0
+offset_right = 91.99939
+offset_bottom = 133.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wedc3")
+
+[node name="story" type="HBoxContainer" parent="." unique_id=312057162]
+layout_mode = 2
+
+[node name="start" type="Button" parent="story" unique_id=458972701]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_7w7rl")
+text = "Story"
+
+[node name="levels" type="Button" parent="story" unique_id=2105945724]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = ">"
+
+[node name="endless" type="Button" parent="." unique_id=887427098]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = "Endless"
+
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=508632121]
+layout_mode = 2
+
+[node name="settings" type="Button" parent="." unique_id=1889325386]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = "Settings"
+
+[node name="controls" type="Button" parent="." unique_id=1011703079]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = "Controls"
+
+[node name="credits" type="Button" parent="." unique_id=1707119532]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = "Credits"
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=1349814611]
+layout_mode = 2
+
+[node name="quit" type="Button" parent="." unique_id=1819778187]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = "Quit Game"
+
+[connection signal="pressed" from="story/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="story/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="endless" to="." method="_on_endless_pressed"]
+[connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

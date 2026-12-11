@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://b6jo4ci5tnp3f" path="res://scenes/player/segments/body_segment_7.tscn" id="8_6cv16"]
 [ext_resource type="PackedScene" uid="uid://b3k1eswkhasvf" path="res://scenes/player/segments/body_segment_8.tscn" id="9_j4nxn"]
 [ext_resource type="AudioStream" uid="uid://bepo3igugslpc" path="res://audio/player/player_hit_1.wav" id="9_je7p5"]
-[ext_resource type="PackedScene" uid="uid://ccwg31v8swgfd" path="res://scenes/player/player_ui.tscn" id="9_ur7pv"]
+[ext_resource type="PackedScene" uid="uid://ccwg31v8swgfd" path="res://scenes/ui/player_ui.tscn" id="9_ur7pv"]
 [ext_resource type="AudioStream" uid="uid://bqsoofh078m3r" path="res://audio/player/player_hit_2.wav" id="10_fm80t"]
 [ext_resource type="Script" uid="uid://di8sp6grd5mdm" path="res://scripts/inventory/Inventory.gd" id="21_3j4b4"]
 

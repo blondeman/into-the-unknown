@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cf1ybf1nj32j" path="res://scenes/environment/buildings/destructible/mill.tscn" id="7_p4pg1"]
 [ext_resource type="PackedScene" uid="uid://br1eosyim750j" path="res://scenes/environment/buildings/destructible/tower.tscn" id="8_v8864"]
 [ext_resource type="PackedScene" uid="uid://b70i3d84m8lny" path="res://scenes/environment/buildings/destructible/wall_tower.tscn" id="9_yoiep"]
-[ext_resource type="Resource" uid="uid://ddawq8q82g1lm" path="res://resources/endless_settings/room_settings/castle.tres" id="11_4qpa2"]
+[ext_resource type="Resource" uid="uid://daksiyo6rocwi" path="res://resources/endless_settings/room_settings/snow.tres" id="11_4qpa2"]
 
 [node name="endless_generator" type="Node3D" unique_id=859133285 node_paths=PackedStringArray("world_mesh") groups=["endless_generator"]]
 script = ExtResource("1_2qu65")
@@ -20,7 +20,6 @@ world_mesh = NodePath("world_mesh")
 enemies = Array[PackedScene]([ExtResource("3_888cg"), ExtResource("4_06ais")])
 structures = Array[PackedScene]([ExtResource("5_wowbp"), ExtResource("6_ln53f"), ExtResource("7_p4pg1"), ExtResource("8_v8864"), ExtResource("9_yoiep")])
 items = Array[PackedScene]([ExtResource("5_06ais")])
-preview_set_seed = "1"
 preview_settings = ExtResource("11_4qpa2")
 
 [node name="world_mesh" type="Node3D" parent="." unique_id=702924837]

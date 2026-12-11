@@ -5,7 +5,7 @@ const LEVEL_ID_OUTRO: int = -3
 const LEVEL_ID_ENDLESS: int = -4
 
 const LEVEL_PATHS: Dictionary = {
-	LEVEL_ID_MENU: "res://scenes/levels/menu.tscn",
+	LEVEL_ID_MENU: "res://scenes/levels/main_menu.tscn",
 	LEVEL_ID_INTRO: "res://scenes/levels/intro.tscn",
 	LEVEL_ID_OUTRO: "res://scenes/levels/outro.tscn",
 	LEVEL_ID_ENDLESS: "res://scenes/levels/endless.tscn",

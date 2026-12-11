@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b08byw3ryxh6f"]
+
+[ext_resource type="Theme" uid="uid://bixddxke4q20w" path="res://resources/new_theme.tres" id="1_0i5tr"]
+
+[node name="menu_pause" type="VBoxContainer" unique_id=843706014]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=852635410]
+layout_mode = 2
+theme = ExtResource("1_0i5tr")
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=2137189288]
+layout_mode = 2
+
+[node name="settings" type="Button" parent="." unique_id=1104114868]
+layout_mode = 2
+theme = ExtResource("1_0i5tr")
+text = "Settings"
+
+[node name="quit" type="Button" parent="." unique_id=760153334]
+layout_mode = 2
+theme = ExtResource("1_0i5tr")
+text = "Quit"
+
+[node name="resume" type="Button" parent="." unique_id=1947773256]
+layout_mode = 2
+theme = ExtResource("1_0i5tr")
+text = "Resume"

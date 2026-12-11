@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dopv6qa7mbjdq"]
+
+[ext_resource type="Theme" uid="uid://bixddxke4q20w" path="res://resources/new_theme.tres" id="1_k30qf"]
+[ext_resource type="Script" uid="uid://b3rcbobpkpske" path="res://scripts/ui/menus/Menu.gd" id="1_p74am"]
+
+[node name="controls" type="VBoxContainer" unique_id=1292870527]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -237.0
+offset_top = -102.5
+offset_right = 237.0
+offset_bottom = 102.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p74am")
+
+[node name="level select" type="Label" parent="." unique_id=1235504058]
+layout_mode = 2
+theme = ExtResource("1_k30qf")
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=709687231]
+layout_mode = 2
+
+[node name="level select2" type="Label" parent="." unique_id=1477820061]
+layout_mode = 2
+theme = ExtResource("1_k30qf")
+text = "WASD / Left Mouse to move"
+horizontal_alignment = 1
+
+[node name="level select3" type="Label" parent="." unique_id=91121607]
+layout_mode = 2
+theme = ExtResource("1_k30qf")
+text = "Space / Right Mouse to dash"
+horizontal_alignment = 1
+
+[node name="level select4" type="Label" parent="." unique_id=1674322059]
+layout_mode = 2
+theme = ExtResource("1_k30qf")
+text = "Kill all enemies and buildings"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=1296108786]
+layout_mode = 2
+
+[node name="back" type="Button" parent="." unique_id=367184669]
+layout_mode = 2
+theme = ExtResource("1_k30qf")
+text = "Back"
+
+[connection signal="pressed" from="back" to="." method="back"]
